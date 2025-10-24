@@ -21,7 +21,7 @@ When you're done, disconnect and quit picocom with `CTRL-a` `CTRL-x`
 
 ## USB commands
 
-Running `help` will return a very helpful list of available commands:
+Running `help` will return a very helpful list of available commands (as of fw3.0):
 
 ```
 The following commands are available:
@@ -51,6 +51,7 @@ Runtime control:
  buttons     Test buttons & crank
  tunebuttons tunebuttons <debounce> <holdoff>
  btn         btn <btn>: simulate a button press. +a/-a/a for down/up/both
+ msg         msg <data>: sends a message to a message handler in the current game, if one is installed
  changecrank changecrank +-<degrees>
  dockcrank   simulates crank docking
  enablecrank Reenables crank updates
@@ -70,15 +71,18 @@ Runtime control:
 
 Stream:
  stream      stream <enable|disable|poke>
+ mute        mute <on|off>
 
 ESP functions:
  espreset    reset the ESP chip
  espoff      turn off the ESP
  espbootlog  get the ESP startup log
- espfile     espfile <path> <address> <md5> <uncompressed size>: add the given file to the upload list. If <uncompressed size> is added then the file is assumed to be compressed.
- espflash    espflash <baud> [0|1] send the files listed with the espfile command to the ESP flash.
  espbaud     espbaud <speed> [cts]
  esp         esp <cmd>: Forward a command to the ESP firmware, read until keypress
+
+ESP flashing:
+ espfile     espfile <path> <address> <md5> <uncompressed size>: add the given file to the upload list. If <uncompressed size> is added then the file is assumed to be compressed.
+ espflash    espflash <baud> [0|1] send the files listed with the espfile command to the ESP flash.
 
 Firmware Update:
  fwup        fwup [bundle_path]
